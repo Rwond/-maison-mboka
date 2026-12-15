@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Mboka — Restaurant africain à Brazzaville</title>
+<meta name="description" content="Découvrez Maison Mboka, restaurant de cuisine congolaise et africaine à Brazzaville : saka-saka, poulet moambé, poisson braisé, grillades et jus maison. Consultez la carte et commandez.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Maison Mboka">
+<meta name="theme-color" content="#12261F">
+<meta property="og:type" content="restaurant">
+<meta property="og:locale" content="fr_CG">
+<meta property="og:site_name" content="Maison Mboka">
+<meta property="og:title" content="Maison Mboka | Cuisine congolaise & africaine à Brazzaville">
+<meta property="og:description" content="Saveurs du Congo, plats du terroir et grillades à la braise. Découvrez notre carte.">
+<meta property="og:image" content="assets/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Maison Mboka","description":"Restaurant de cuisine congolaise et africaine à Brazzaville, proposant plats du terroir, grillades et boissons maison.","servesCuisine":["Congolaise","Africaine"],"address":{"@type":"PostalAddress","addressLocality":"Brazzaville","addressCountry":"CG"},"priceRange":"FCFA","image":"assets/logo.png","menu":"menu.html"}
+</script>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{pine:'#12261F',pine2:'#1d3a2f',bone:'#F7F5F0',saffron:'#F2A71B',coral:'#E4472B'},fontFamily:{display:['"Bricolage Grotesque"','Georgia','serif'],sans:['"DM Sans"','system-ui','sans-serif']}}}}
+</script>
+<style>
+html{scroll-behavior:smooth;max-width:100%;overflow-x:hidden}body{max-width:100%;overflow-x:hidden}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.marquee{animation:marquee 28s linear infinite}
+.rise{opacity:0;transform:translateY(24px);transition:.7s ease}
+.rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.marquee{animation:none}.rise{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+:focus-visible{outline:3px solid #F2A71B;outline-offset:3px}
+
+/* --- Finition UI/UX : micro-interactions, thèmes et formulaires --- */
+:root{color-scheme:light;--mb-bg:#F7F5F0;--mb-text:#12261F;--mb-card:#fff;--mb-line:rgba(18,38,31,.13);--mb-field:#fff}
+html[data-theme="dark"]{color-scheme:dark;--mb-bg:#101a16;--mb-text:#f4f0e7;--mb-card:#192720;--mb-line:rgba(247,245,240,.16);--mb-field:#213229}
+body{background:var(--mb-bg)!important;color:var(--mb-text)!important;transition:background .35s ease,color .35s ease}
+html[data-theme="dark"] body .bg-bone{background-color:#101a16!important;color:#f4f0e7!important}
+html[data-theme="dark"] body .bg-white{background-color:#192720!important;color:#f4f0e7!important}
+html[data-theme="dark"] body .text-pine,html[data-theme="dark"] body .text-pine\/70,html[data-theme="dark"] body .text-pine\/75,html[data-theme="dark"] body .text-pine\/60{color:#e6e9e2!important}
+html[data-theme="dark"] body .border-pine\/10,html[data-theme="dark"] body .border-pine\/20{border-color:var(--mb-line)!important}
+html[data-theme="dark"] header,html[data-theme="dark"] #mobile{background:rgba(16,26,22,.92)!important;color:#f4f0e7}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:var(--mb-field)!important;color:#f4f0e7!important;border-color:var(--mb-line)!important}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#aab7ad}
+html[data-theme="dark"] .bg-pine{background-color:#080f0c!important}
+html[data-theme="dark"] .bg-pine2{background-color:#14251d!important}
+html[data-theme="dark"] .bg-saffron\/20{background-color:rgba(242,167,27,.09)!important}
+html[data-theme="dark"] .bg-pine\/5{background-color:rgba(247,245,240,.08)!important}
+html[data-theme="dark"] .text-bone{color:#f7f5f0!important}
+html[data-theme="dark"] .peer-checked\:bg-pine:has(input:checked){background:#f2a71b!important;color:#12261f!important}
+html{scroll-padding-top:92px}
+/* Carousel des plats : conserver le défilement tactile sans afficher de barre horizontale. */
+#signature{scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain}
+#signature::-webkit-scrollbar{display:none;width:0;height:0}
+#menu{max-width:100%;overflow-x:clip}
+#menu .max-w-5xl,#menu .grid,#menu #menuList{min-width:0;max-width:100%}
+#menu #menuList li{min-width:0;max-width:100%}
+
+button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent }
+button,a{transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease,color .22s ease}
+button:hover,a[class*="rounded-full"]:hover{transform:translateY(-2px)}
+button:active,a:active{transform:scale(.98)}
+/* Shimmer subtil sur les actions principales */
+.bg-coral,.bg-pine.rounded-full,.bg-saffron.rounded-full{position:relative;isolation:isolate;overflow:hidden}
+.bg-coral:after,.bg-pine.rounded-full:after,.bg-saffron.rounded-full:after{content:"";position:absolute;inset:-40% auto -40% -60%;width:38%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),transparent);animation:mb-shimmer 5.5s ease-in-out infinite;pointer-events:none;z-index:-1}
+@keyframes mb-shimmer{0%,65%{left:-60%}100%{left:130%}}
+/* Entrées progressives */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+img{transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .35s ease}
+#signature article,#galleryGrid img{transition:transform .35s ease,box-shadow .35s ease}
+#signature article:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(18,38,31,.12)}
+#galleryGrid img:hover{transform:scale(1.025);filter:saturate(1.08)}
+/* Formulaires plus soignés */
+form label{display:block;line-height:1.5}
+form input:not([type=radio]),form select,form textarea{width:100%;min-height:48px;border:1px solid rgba(18,38,31,.17);border-radius:14px;padding:12px 15px;margin-top:8px;outline:none;box-shadow:0 1px 2px rgba(18,38,31,.03);transition:border-color .2s,box-shadow .2s,transform .2s}
+form textarea{min-height:96px;resize:vertical}
+form input:focus,form select:focus,form textarea:focus{border-color:#F2A71B!important;box-shadow:0 0 0 4px rgba(242,167,27,.17);transform:translateY(-1px)}
+form button[type=submit],form button:not([type]){min-height:52px;box-shadow:0 10px 24px rgba(228,71,43,.16)}
+#themeToggle{width:42px;height:42px;border:1px solid var(--mb-line);border-radius:50%;display:grid;place-items:center;background:var(--mb-card);color:var(--mb-text)}
+#cookieBanner{box-shadow:0 18px 60px rgba(0,0,0,.2)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+</style>
+</head>
+<body class="bg-bone text-pine font-sans antialiased">
+
+<!-- Bandeau défilant -->
+<div class="bg-saffron text-pine text-sm font-medium overflow-hidden whitespace-nowrap py-2" aria-label="Offre">
+  <div class="marquee inline-flex gap-12 pr-12">
+    <span>Livraison offerte dès 20 000 XAF de commande</span><span>Commandez sur WhatsApp en quelques clics</span><span>Plats à emporter ou sur place</span><span>Livraison offerte dès 20 000 XAF de commande</span><span>Commandez sur WhatsApp en quelques clics</span><span>Plats à emporter ou sur place</span>
+    <span>Livraison offerte dès 20 000 XAF de commande</span><span>Commandez sur WhatsApp en quelques clics</span><span>Plats à emporter ou sur place</span><span>Livraison offerte dès 20 000 XAF de commande</span><span>Commandez sur WhatsApp en quelques clics</span><span>Plats à emporter ou sur place</span>
+  </div>
+</div>
+
+<!-- Navigation -->
+<header class="sticky top-0 z-40 bg-bone/90 backdrop-blur border-b border-pine/10">
+  <nav class="max-w-7xl mx-auto px-5 h-20 flex items-center justify-between">
+    <a href="#top" aria-label="Maison Mboka, accueil"><img src="assets/logo.png" alt="Maison Mboka — Nos racines, votre plaisir" class="h-14 w-auto rounded-xl"></a>
+    <ul class="hidden md:flex items-center gap-9 font-medium">
+      <li><a class="hover:text-coral" href="#about">À propos</a></li>
+      <li><a class="hover:text-coral" href="menu.html">Menu</a></li>
+      <li><a class="hover:text-coral" href="#avis">Avis</a></li>
+      <li><a class="hover:text-coral inline-flex items-center gap-2" href="#commande">Commander<span data-cart-count class="hidden min-w-6 h-6 px-1.5 rounded-full bg-coral text-white text-xs font-bold items-center justify-center"></span></a></li>
+      <li><a class="hover:text-coral" href="#gallery">Galerie</a></li>
+      <li><a class="hover:text-coral" href="#contact">Contact</a></li>
+    </ul>
+    <a href="#reservation" class="hidden md:inline-block bg-pine text-bone rounded-full px-6 py-3 font-medium hover:bg-coral transition">Réserver une table</a>
+    <button id="themeToggle" type="button" aria-label="Activer le thème sombre" title="Changer de thème" class="mr-2 md:mr-0"><span id="themeIcon" aria-hidden="true">☾</span></button>
+    <button id="burger" class="md:hidden p-2" aria-label="Ouvrir le menu" aria-expanded="false">
+      <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h20M4 14h20M4 20h20"/></svg>
+    </button>
+  </nav>
+  <div id="mobile" class="hidden md:hidden border-t border-pine/10 bg-bone px-5 py-4 space-y-3 font-medium">
+    <a class="block" href="#about">À propos</a><a class="block" href="menu.html">Menu</a><a class="block" href="#commande">Commander <span data-cart-count class="hidden ml-1 min-w-6 h-6 px-1.5 rounded-full bg-coral text-white text-xs font-bold items-center justify-center"></span></a><a class="block" href="#gallery">Galerie</a><a class="block" href="#contact">Contact</a>
+    <a href="#reservation" class="block text-center bg-pine text-bone rounded-full px-6 py-3">Réserver une table</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- Hero -->
+<section class="max-w-7xl mx-auto px-5 pt-12 pb-20 grid lg:grid-cols-12 gap-10 items-center">
+  <div class="lg:col-span-6">
+    <p class="inline-flex items-center gap-2 bg-pine/5 rounded-full px-4 py-2 text-sm font-medium"><span class="w-2 h-2 rounded-full bg-coral"></span>Cuisine africaine, grillades à la braise, ouvert jusqu'à minuit</p>
+    <h1 class="font-display font-extrabold text-5xl sm:text-6xl xl:text-7xl leading-[1.02] tracking-tight mt-6">La cuisine congolaise, généreuse et vivante.</h1>
+    <p class="mt-6 text-lg text-pine/75 max-w-lg leading-relaxed">Du saka-saka au poisson braisé, du poulet moambé aux jus maison : retrouvez les saveurs du Congo et de l’Afrique dans une ambiance chaleureuse à Brazzaville.</p>
+    <div class="mt-9 flex flex-wrap gap-4">
+      <a href="#reservation" class="bg-coral text-white rounded-full px-8 py-4 font-medium hover:bg-pine transition">Réserver une table</a>
+      <a href="menu.html" class="border-2 border-pine rounded-full px-8 py-4 font-medium hover:bg-pine hover:text-bone transition">Voir le menu</a>
+      <a href="#commande" class="border-2 border-pine rounded-full px-8 py-4 font-medium hover:bg-pine hover:text-bone transition">Commander</a>
+    </div>
+    <div class="mt-10 flex items-center gap-4">
+      <div class="flex -space-x-3" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80" alt="Portrait d’une cliente souriante" class="w-11 h-11 rounded-full object-cover border-2 border-bone shadow-sm"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80" alt="Portrait d’un client souriant" class="w-11 h-11 rounded-full object-cover border-2 border-bone shadow-sm"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=120&h=120&q=80" alt="Portrait d’une cliente souriante" class="w-11 h-11 rounded-full object-cover border-2 border-bone shadow-sm">
+      </div>
+      <p class="text-sm leading-snug"><strong class="font-display text-2xl block">100 %</strong>saveurs du terroir</p>
+    </div>
+  </div>
+  <div class="lg:col-span-6 grid grid-cols-6 grid-rows-6 gap-4 h-[560px]">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Plat signature dressé" class="col-span-4 row-span-4 w-full h-full object-cover rounded-[2rem]" onerror="this.onerror=null;this.src='assets/placeholder.svg'">
+    <img src="assets/salle-comptoir.jpg" alt="Le comptoir de Maison Mboka" class="col-span-2 row-span-3 w-full h-full object-cover rounded-[2rem]" onerror="this.onerror=null;this.src='assets/placeholder.svg'">
+    <img src="assets/salle-afrique.jpg" alt="Salle du restaurant, mur Afrique lumineux" class="col-span-2 row-span-3 w-full h-full object-cover rounded-[2rem]" onerror="this.onerror=null;this.src='assets/placeholder.svg'">
+    <div class="col-span-4 row-span-2 bg-pine text-bone rounded-[2rem] p-6 flex flex-col justify-between">
+      <p class="font-display text-2xl leading-tight">« Le goût du partage, les parfums du pays et le plaisir de se retrouver autour d'une belle assiette. »</p>
+      <p class="text-saffron text-sm font-medium">L'esprit Maison Mboka</p>
+    </div>
+  </div>
+</section>
+
+<!-- À propos -->
+<section id="about" class="bg-pine text-bone py-24">
+  <div class="max-w-7xl mx-auto px-5 grid lg:grid-cols-2 gap-14 items-center">
+    <div class="relative rise">
+      <img src="assets/salle.jpg" alt="Intérieur chaleureux de Maison Mboka" class="w-full h-[520px] object-cover rounded-[2.5rem]" onerror="this.onerror=null;this.src='assets/placeholder.svg'">
+      <div class="absolute -bottom-6 -right-2 sm:right-6 bg-saffron text-pine rounded-3xl px-7 py-5 rotate-3"><strong class="font-display text-3xl block">Bienvenue</strong>dans notre maison</div>
+    </div>
+    <div class="rise">
+      <h2 class="font-display font-bold text-4xl sm:text-5xl leading-tight">Une vraie cuisine, faite avec soin.</h2>
+      <p class="mt-6 text-bone/80 text-lg leading-relaxed max-w-xl">Maison Mboka est née d'une envie simple : faire voyager les saveurs d'Afrique avec des plats honnêtes, cuits lentement, préparés avec des produits locaux. Le jour, une table généreuse. Le soir, un lieu où l'on prend le temps de se retrouver. Nos racines, votre plaisir.</p>
+      <a href="menu.html" class="inline-block mt-8 bg-saffron text-pine rounded-full px-8 py-4 font-medium hover:bg-bone transition">Explorer le menu</a>
+      <div class="mt-12 grid sm:grid-cols-3 gap-4">
+        <div class="rounded-2xl border border-bone/15 p-5"><span class="text-saffron text-2xl">✦</span><h3 class="font-display text-xl mt-2">Cuisine du pays</h3><p class="text-bone/70 text-sm mt-1">Des recettes qui célèbrent nos racines.</p></div>
+        <div class="rounded-2xl border border-bone/15 p-5"><span class="text-saffron text-2xl">✦</span><h3 class="font-display text-xl mt-2">Fait avec soin</h3><p class="text-bone/70 text-sm mt-1">Des plats préparés à la commande.</p></div>
+        <div class="rounded-2xl border border-bone/15 p-5"><span class="text-saffron text-2xl">✦</span><h3 class="font-display text-xl mt-2">Esprit Mboka</h3><p class="text-bone/70 text-sm mt-1">La convivialité autour d'une même table.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Plats signature -->
+<section class="py-24 max-w-7xl mx-auto px-5">
+  <div class="flex flex-wrap items-end justify-between gap-6">
+    <div><h2 class="font-display font-bold text-4xl sm:text-5xl">Les plats que l'on vous recommande</h2>
+    <p class="mt-4 text-pine/70 max-w-xl text-lg">Simples, généreux, cuisinés minute avec des produits frais.</p></div>
+    <div class="flex items-center gap-4"><button type="button" id="signaturePrev" aria-label="Plats précédents" class="w-11 h-11 rounded-full border border-pine/20 text-xl">←</button><button type="button" id="signatureNext" aria-label="Plats suivants" class="w-11 h-11 rounded-full border border-pine/20 text-xl">→</button><a href="menu.html" class="font-medium underline underline-offset-4 decoration-coral decoration-2">Toute la carte</a></div>
+  </div>
+  <div class="mt-12 flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-5" id="signature" aria-label="Plats recommandés"></div>
+</section>
+
+<!-- Menu -->
+<section id="menu" class="bg-saffron/20 py-24 overflow-hidden">
+  <div class="max-w-5xl mx-auto px-5 min-w-0">
+    <h2 class="font-display font-bold text-4xl sm:text-5xl text-center">Notre carte, du terroir à la braise</h2>
+    <div id="tabs" role="tablist" class="mt-10 flex flex-wrap justify-center gap-3"></div>
+    <div class="mt-10 grid md:grid-cols-5 gap-8 bg-bone rounded-[2.5rem] p-5 sm:p-10 shadow-xl shadow-pine/5 min-w-0 overflow-hidden">
+      <img id="menuImg" alt="" class="md:col-span-2 w-full max-w-full h-72 md:h-full object-cover rounded-3xl min-w-0" src="assets/placeholder.svg">
+      <ul id="menuList" class="md:col-span-3 divide-y divide-pine/10 min-w-0 w-full overflow-hidden"></ul>
+    </div>
+    <p class="mt-6 text-center text-pine/70">Appuyez sur <strong class="font-bold">+</strong> pour ajouter un plat à votre commande, puis <a href="#commande" class="font-medium underline underline-offset-4 decoration-coral decoration-2">finalisez-la ici</a>.</p>
+    <div class="text-center mt-7"><a href="menu.html" class="inline-flex items-center gap-3 bg-pine text-bone rounded-full px-7 py-3.5 font-semibold">Découvrir tous les menus <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+
+<!-- Commander -->
+<section id="commande" class="bg-pine2 text-bone py-24">
+  <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-14">
+    <div>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl leading-tight">Commandez en quelques clics</h2>
+      <p class="mt-6 text-bone/80 text-lg max-w-md">Sur place, à emporter ou en livraison : composez votre repas, puis envoyez-le-nous sur WhatsApp. Nous confirmons votre commande et le délai par message.</p>
+      <ol class="mt-10 space-y-5 text-bone/80 max-w-md">
+        <li class="flex gap-4"><span class="font-display text-saffron text-2xl font-bold">1</span><span>Choisissez vos plats dans le menu avec le bouton <strong class="text-saffron">+</strong>.</span></li>
+        <li class="flex gap-4"><span class="font-display text-saffron text-2xl font-bold">2</span><span>Indiquez votre mode de retrait, votre nom et votre numéro.</span></li>
+        <li class="flex gap-4"><span class="font-display text-saffron text-2xl font-bold">3</span><span>Envoyez : votre commande arrive directement sur notre WhatsApp.</span></li>
+      </ol>
+      <a href="menu.html" class="inline-block mt-10 bg-saffron text-pine rounded-full px-8 py-4 font-medium hover:bg-bone transition">Ajouter des plats</a>
+    </div>
+    <form id="orderForm" class="bg-bone text-pine rounded-[2rem] p-7 sm:p-9 grid grid-cols-2 gap-5 self-start" novalidate>
+      <div class="col-span-2">
+        <h3 class="font-display text-2xl font-bold">Votre commande</h3>
+        <ul id="cartList" class="mt-4 divide-y divide-pine/10" aria-live="polite"></ul>
+        <p id="cartEmpty" class="mt-4 text-pine/70">Votre panier est vide. Ajoutez des plats depuis <a href="menu.html" class="font-medium underline underline-offset-4 decoration-coral decoration-2">le menu</a>.</p>
+        <div id="cartTotalRow" class="hidden mt-4 pt-4 border-t border-pine/20 flex justify-between items-baseline"><span class="font-medium">Total</span><strong id="cartTotal" class="font-display text-2xl text-coral whitespace-nowrap"></strong></div>
+        <p class="mt-2 text-sm text-pine/60">Livraison offerte dès 20 000 XAF, sinon les frais vous sont communiqués à la confirmation.</p>
+      </div>
+      <fieldset class="col-span-2">
+        <legend class="text-sm font-medium">Mode de retrait</legend>
+        <div class="mt-2 flex flex-wrap gap-2">
+          <label class="cursor-pointer"><input type="radio" name="mode" value="Sur place" class="peer sr-only" checked><span class="block rounded-full border border-pine/20 bg-white px-5 py-2.5 text-sm font-medium peer-checked:bg-pine peer-checked:text-bone peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-saffron">Sur place</span></label>
+          <label class="cursor-pointer"><input type="radio" name="mode" value="À emporter" class="peer sr-only"><span class="block rounded-full border border-pine/20 bg-white px-5 py-2.5 text-sm font-medium peer-checked:bg-pine peer-checked:text-bone peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-saffron">À emporter</span></label>
+          <label class="cursor-pointer"><input type="radio" name="mode" value="Livraison" class="peer sr-only"><span class="block rounded-full border border-pine/20 bg-white px-5 py-2.5 text-sm font-medium peer-checked:bg-pine peer-checked:text-bone peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-saffron">Livraison</span></label>
+        </div>
+      </fieldset>
+      <label class="col-span-2 sm:col-span-1 text-sm font-medium">Nom complet<input required name="nom" class="mt-2 w-full rounded-xl border border-pine/20 bg-white px-4 py-3" placeholder="Votre nom"></label>
+      <label class="col-span-2 sm:col-span-1 text-sm font-medium">Téléphone<input required type="tel" name="tel" class="mt-2 w-full rounded-xl border border-pine/20 bg-white px-4 py-3" placeholder="+242 06 000 0000"></label>
+      <label id="addrWrap" class="hidden col-span-2 text-sm font-medium">Adresse de livraison<input name="adresse" class="mt-2 w-full rounded-xl border border-pine/20 bg-white px-4 py-3" placeholder="Quartier, rue, repère"></label>
+      <label class="col-span-2 text-sm font-medium">Paiement
+        <select name="paiement" class="mt-2 w-full rounded-xl border border-pine/20 bg-white px-4 py-3"><option>Espèces</option><option>MTN Mobile Money</option><option>Airtel Money</option></select></label>
+      <label class="col-span-2 text-sm font-medium">Une précision ?<textarea name="note" rows="2" class="mt-2 w-full rounded-xl border border-pine/20 bg-white px-4 py-3" placeholder="Piment à part, sans oignons, heure souhaitée…"></textarea></label>
+      <button class="col-span-2 bg-coral text-white rounded-full py-4 font-medium hover:bg-pine transition">Envoyer ma commande sur WhatsApp</button>
+      <p id="orderMsg" class="col-span-2 text-sm font-medium" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- Galerie -->
+<section id="gallery" class="py-24 max-w-7xl mx-auto px-5">
+  <h2 class="font-display font-bold text-4xl sm:text-5xl">Un aperçu de Maison Mboka</h2>
+  <p class="mt-4 text-pine/70 text-lg max-w-xl">De la cuisine au comptoir : les plats, les gens et les moments qui font la maison.</p>
+  <div class="mt-12 columns-2 md:columns-4 gap-4 [&>img]:mb-4 [&>img]:rounded-3xl [&>img]:w-full [&>img]:object-cover" id="galleryGrid"></div>
+</section>
+
+<!-- Réservation -->
+<section id="reservation" class="bg-pine text-bone py-24 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-14">
+    <div>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl leading-tight">Réservez votre table chez Maison Mboka</h2>
+      <p class="mt-6 text-bone/80 text-lg max-w-md">Dites-nous quand vous venez. Nous confirmons votre réservation par message sous 2 heures.</p>
+      <ul class="mt-10 space-y-3 text-bone/80">
+        <li><strong class="text-saffron">Lun – Ven :</strong> 11h – 23h</li>
+        <li><strong class="text-saffron">Sam – Dim :</strong> 10h – 00h</li>
+        <li><strong class="text-saffron">Commandes :</strong> sur WhatsApp, pendant les horaires d'ouverture</li>
+      </ul>
+    </div>
+    <form id="resaForm" class="bg-bone text-pine rounded-[2rem] p-7 sm:p-9 grid grid-cols-2 gap-5" novalidate>
+      <label class="col-span-2 text-sm font-medium">Nom complet<input required name="nom" class="mt-2 w-full rounded-xl border border-pine/20 bg-white px-4 py-3" placeholder="Votre nom"></label>
+      <label class="col-span-2 sm:col-span-1 text-sm font-medium">Téléphone<input required type="tel" name="tel" class="mt-2 w-full rounded-xl border border-pine/20 bg-white px-4 py-3" placeholder="+242 06 000 0000"></label>
+      <label class="col-span-2 sm:col-span-1 text-sm font-medium">Personnes
+        <select name="pers" class="mt-2 w-full rounded-xl border border-pine/20 bg-white px-4 py-3"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7 et plus</option></select></label>
+      <label class="col-span-2 sm:col-span-1 text-sm font-medium">Date<input required type="date" name="date" class="mt-2 w-full rounded-xl border border-pine/20 bg-white px-4 py-3"></label>
+      <label class="col-span-2 sm:col-span-1 text-sm font-medium">Heure<input required type="time" name="heure" value="20:00" class="mt-2 w-full rounded-xl border border-pine/20 bg-white px-4 py-3"></label>
+      <label class="col-span-2 text-sm font-medium">Une demande particulière ?<textarea name="note" rows="2" class="mt-2 w-full rounded-xl border border-pine/20 bg-white px-4 py-3" placeholder="Anniversaire, allergie, terrasse…"></textarea></label>
+      <button class="col-span-2 bg-coral text-white rounded-full py-4 font-medium hover:bg-pine transition">Confirmer la réservation</button>
+      <p id="resaMsg" class="col-span-2 text-sm font-medium" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- Avis & témoignages -->
+<section id="avis" class="py-24 bg-bone">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="grid lg:grid-cols-[.85fr_1.15fr] gap-12 items-center">
+      <div>
+        <p class="text-coral font-bold uppercase tracking-[.18em] text-xs">La parole à nos convives</p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl mt-4">Les bons moments se partagent.</h2>
+        <p class="mt-5 text-pine/70 text-lg leading-relaxed">Votre expérience compte. Découvrez l'ambiance que nous voulons créer et partagez à votre tour vos impressions après votre passage chez Maison Mboka.</p>
+        <img src="https://images.unsplash.com/photo-1731475761027-0b6b33b74547?auto=format&fit=crop&w=1000&q=85" alt="Des convives africains souriants réunis autour d'une table au restaurant" loading="lazy" class="mt-8 w-full h-64 object-cover rounded-[2rem]" onerror="this.onerror=null;this.src='assets/salle.jpg'">
+        <p class="mt-2 text-xs text-pine/50">Photo d'illustration · <a class="underline" href="https://unsplash.com/photos/people-are-dining-at-a-restaurant-with-elegant-decor-qLBhBwQ6r_Q" target="_blank" rel="noopener">Unsplash</a></p>
+      </div>
+      <div class="rounded-[2rem] bg-pine text-bone p-7 sm:p-10 shadow-xl">
+        <div class="flex items-center justify-between gap-4"><span class="text-saffron text-sm font-bold tracking-widest">★★★★★</span><span id="reviewCount" class="text-xs text-bone/60">Témoignages de présentation</span></div>
+        <div id="reviewViewport" class="min-h-[245px] flex flex-col justify-center" aria-live="polite" aria-atomic="true">
+          <blockquote id="reviewQuote" class="font-display text-3xl sm:text-4xl leading-tight mt-7"></blockquote>
+          <p id="reviewAuthor" class="mt-7 text-saffron font-semibold"></p>
+          <p id="reviewContext" class="mt-1 text-bone/55 text-sm"></p>
+        </div>
+        <div class="flex items-center justify-between mt-6 border-t border-bone/15 pt-5">
+          <div class="flex gap-2"><button id="reviewPrev" type="button" aria-label="Témoignage précédent" class="w-10 h-10 rounded-full border border-bone/30">←</button><button id="reviewNext" type="button" aria-label="Témoignage suivant" class="w-10 h-10 rounded-full border border-bone/30">→</button></div>
+          <div id="reviewDots" class="flex gap-2" aria-label="Navigation des témoignages"></div>
+        </div>
+      </div>
+    </div>
+    <p class="mt-7 text-xs text-pine/50">Les textes affichés au lancement sont des exemples de présentation, pas des avis clients vérifiés. Ils devront être remplacés par les retours authentiques des premiers clients.</p>
+    <div class="mt-16 grid lg:grid-cols-2 gap-12 items-start">
+      <div><p class="text-coral font-bold uppercase tracking-[.18em] text-xs">Votre avis nous aide</p><h3 class="font-display font-bold text-3xl sm:text-4xl mt-3">Vous avez goûté à Maison Mboka ?</h3><p class="mt-4 text-pine/70">Dites-nous ce que vous avez aimé, ce que nous pouvons améliorer et aidez d'autres gourmands de Brazzaville à nous découvrir.</p></div>
+      <form id="reviewForm" class="bg-white rounded-[2rem] p-7 sm:p-9 border border-pine/10 shadow-lg">
+        <label class="text-sm font-semibold">Votre nom<input name="nom" required maxlength="60" placeholder="Ex. : Grâce M." autocomplete="name"></label>
+        <label class="mt-5 text-sm font-semibold">Votre note
+          <select name="note" required><option value="5">★★★★★ — Excellent</option><option value="4">★★★★☆ — Très bien</option><option value="3">★★★☆☆ — Bien</option><option value="2">★★☆☆☆ — Peut mieux faire</option><option value="1">★☆☆☆☆ — Décevant</option></select>
+        </label>
+        <label class="mt-5 text-sm font-semibold">Votre commentaire<textarea name="avis" required minlength="12" maxlength="600" rows="4" placeholder="Parlez-nous de votre plat, de l'accueil ou de l'ambiance…"></textarea></label>
+        <button type="submit" class="mt-6 w-full bg-coral text-white rounded-full px-6 py-4 font-semibold">Envoyer mon avis sur WhatsApp</button>
+        <p id="reviewMsg" class="mt-4 text-sm text-pine/70" role="status">Votre avis sera transmis à l'équipe. Il ne sera pas publié automatiquement sur le site.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="bg-pine2 text-bone py-24">
+  <div class="max-w-7xl mx-auto px-5 grid lg:grid-cols-2 gap-12">
+    <div>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl">Une question ? On vous répond.</h2>
+      <div class="mt-10 space-y-7">
+        <div><h3 class="font-display text-xl text-saffron">Adresse</h3><p class="text-bone/80">Brazzaville, République du Congo</p></div>
+        <div><h3 class="font-display text-xl text-saffron">Téléphone</h3><a href="tel:+242060000000" class="text-bone/80 hover:text-saffron">+242 06 000 0000</a></div>
+        <div><h3 class="font-display text-xl text-saffron">E-mail</h3><a href="mailto:contact@maisonmboka.com" class="text-bone/80 hover:text-saffron">contact@maisonmboka.com</a></div>
+        <div><h3 class="font-display text-xl text-saffron">Horaires</h3><p class="text-bone/80">Lun – Ven : 11h – 23h<br>Sam – Dim : 10h – 00h</p></div>
+      </div>
+      <a href="#reservation" class="inline-block mt-10 bg-saffron text-pine rounded-full px-8 py-4 font-medium hover:bg-bone transition">Réserver une table</a>
+    </div>
+    <iframe title="Carte" class="w-full h-[420px] rounded-[2rem] border-0" loading="lazy" src="https://maps.google.com/maps?q=Brazzaville%2C%20Congo&z=13&output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<footer class="bg-pine text-bone pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-3 gap-10">
+    <div><img src="assets/logo.png" alt="Maison Mboka — Nos racines, votre plaisir" class="h-20 w-auto rounded-xl"><p class="mt-5 text-bone/70 max-w-xs">Cuisine africaine, grillades et plats du terroir, pour des moments à partager.</p></div>
+    <div><h3 class="font-display text-lg text-saffron">Liens</h3><ul class="mt-4 space-y-2 text-bone/80"><li><a href="#about">À propos</a></li><li><a href="menu.html">Menu</a></li><li><a href="#commande">Commander</a></li><li><a href="#reservation">Réservation</a></li><li><a href="#contact">Contact</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="cookies.html">Gestion des cookies</a></li></ul></div>
+    <div><h3 class="font-display text-lg text-saffron">Réseaux</h3>
+      <ul class="mt-4 space-y-3 text-bone/80">
+        <li><a class="inline-flex items-center gap-3 hover:text-saffron" href="https://instagram.com/maisonmboka" target="_blank" rel="noopener"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Instagram</a></li>
+        <li><a class="inline-flex items-center gap-3 hover:text-saffron" href="https://tiktok.com/@maisonmboka" target="_blank" rel="noopener"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg>TikTok</a></li>
+        <li><a class="inline-flex items-center gap-3 hover:text-saffron" href="https://facebook.com/maisonmboka" target="_blank" rel="noopener"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 4v2.2H8.9v3h2.6V21"/></svg>Facebook</a></li>
+        <li><a data-wa class="inline-flex items-center gap-3 hover:text-saffron" href="https://wa.me/242060000000" target="_blank" rel="noopener"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.6A8.5 8.5 0 1 1 8 19.2z"/><path d="M9 8.5c0 3.3 3.2 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg>WhatsApp</a></li>
+      </ul></div>
+  </div>
+  <p class="max-w-7xl mx-auto px-5 mt-14 pt-6 border-t border-bone/15 text-sm text-bone/60">© 2026 Maison Mboka. Tous droits réservés.</p>
+</footer>
+
+<div id="cookieBanner" class="hidden fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-xl z-[70] bg-white text-pine border border-pine/10 rounded-3xl p-5 md:p-6">
+ <div class="flex gap-3 items-start"><span class="text-2xl" aria-hidden="true">🍪</span><div class="flex-1"><h2 class="font-display text-xl font-bold">Vos préférences de confidentialité</h2><p class="mt-2 text-sm text-pine/70 leading-relaxed">Nous utilisons le stockage local nécessaire au fonctionnement du site et, avec votre accord, des cookies de mesure d’audience ou de personnalisation. Vous pouvez accepter, refuser ou consulter les détails.</p><div class="mt-4 flex flex-wrap gap-2"><button id="cookieAccept" class="bg-pine text-white rounded-full px-4 py-2.5 text-sm font-semibold">Tout accepter</button><button id="cookieReject" class="border border-pine/20 rounded-full px-4 py-2.5 text-sm font-semibold">Tout refuser</button><a href="cookies.html" class="underline underline-offset-4 px-2 py-2.5 text-sm">Personnaliser</a></div></div></div>
+</div>
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-pine text-bone rounded-full px-6 py-3 text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-opacity" role="status"></div>
+
+<script src="assets/menu-data.js"></script>
+<script>
+// ---- À configurer : numéro WhatsApp au format international, sans + ni espaces (Congo = 242)
+const CONFIG={whatsapp:'242060000000'};
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0XAF';
+const fmtMsg=n=>fmt(n).replace(/\u00a0/g,' ');
+document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/'+CONFIG.whatsapp);
+
+const U=(id,w=800)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const FB="this.onerror=null;this.src='assets/placeholder.svg'";
+const signature=[
+ {n:'Poulet moambé',d:'Poulet mijoté dans une sauce onctueuse à la noix de palme.',p:6500,i:'1544025162-d76694265947',slug:'poulet-moambe'},
+ {n:'Saka-saka au poisson fumé',d:'Feuilles de manioc pilées, huile de palme et poisson fumé.',p:5500,i:'1600891964092-4316c288032e',slug:'saka-saka-poisson-fume'},
+ {n:'Poisson braisé',d:'Mariné aux épices, grillé à la braise, sauce pimentée.',p:7000,i:'1467003909585-2f8a72700288',slug:'poisson-braise'},
+ {n:'Brochettes de bœuf',d:'Tendres, épicées, servies avec oignons et piment.',p:4000,i:'1546069901-ba9599a7e63c',slug:'brochettes-boeuf'},
+ {n:'Liboke de poisson',d:'Poisson parfumé aux herbes et cuit en feuille de bananier.',p:6500,i:'1547592180-85f173990554',slug:'liboke-poisson'}];
+const signatureTrack=document.getElementById('signature');
+signatureTrack.innerHTML=signature.map(s=>`<article class="group bg-white rounded-3xl overflow-hidden border border-pine/10 min-w-[82%] sm:min-w-[46%] lg:min-w-[31%] snap-start"><img src="${U(s.i,700)}" alt="${s.n}, spécialité de Maison Mboka" class="h-64 w-full object-cover" loading="lazy" onerror="${FB}"><div class="p-6 flex gap-4 justify-between"><div><h3 class="font-display text-xl font-bold">${s.n}</h3><p class="mt-2 text-pine/70">${s.d}</p><a class="inline-block mt-4 text-sm font-bold underline decoration-coral underline-offset-4" href="plat.html?plat=${encodeURIComponent(s.slug)}">Voir le plat</a></div><span class="font-display text-xl font-bold text-coral whitespace-nowrap">${fmt(s.p)}</span></div></article>`).join('');
+const slideBy=()=>Math.max(260,signatureTrack.clientWidth*.82);
+document.getElementById('signaturePrev').onclick=()=>signatureTrack.scrollBy({left:-slideBy(),behavior:'smooth'});
+document.getElementById('signatureNext').onclick=()=>signatureTrack.scrollBy({left:slideBy(),behavior:'smooth'});
+let signatureTimer=setInterval(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const end=signatureTrack.scrollWidth-signatureTrack.clientWidth;if(signatureTrack.scrollLeft>=end-8)signatureTrack.scrollTo({left:0,behavior:'smooth'});else signatureTrack.scrollBy({left:slideBy(),behavior:'smooth'})},5200);
+signatureTrack.addEventListener('mouseenter',()=>clearInterval(signatureTimer));
+signatureTrack.addEventListener('mouseleave',()=>{clearInterval(signatureTimer);signatureTimer=setInterval(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const end=signatureTrack.scrollWidth-signatureTrack.clientWidth;if(signatureTrack.scrollLeft>=end-8)signatureTrack.scrollTo({left:0,behavior:'smooth'});else signatureTrack.scrollBy({left:slideBy(),behavior:'smooth'})},5200)});
+
+// Prix en XAF (francs CFA) : à ajuster selon votre carte
+const menu=window.MB_MENU;
+const tabs=document.getElementById('tabs'),list=document.getElementById('menuList'),img=document.getElementById('menuImg');
+let current='Plats africains';
+function show(k){
+ current=k;
+ [...tabs.children].forEach(b=>{const on=b.dataset.k===k;b.setAttribute('aria-selected',on);b.className='rounded-full px-6 py-3 font-medium transition '+(on?'bg-pine text-bone':'bg-bone hover:bg-pine/10')});
+ img.onerror=()=>{img.onerror=null;img.src='assets/placeholder.svg'};img.src=menu[k].img||U(menu[k].i,700);img.alt=k;
+ list.innerHTML=menu[k].items.map(([n,d,p],idx)=>`<li class="py-5 flex flex-wrap sm:flex-nowrap justify-between gap-3 sm:gap-6 min-w-0"><div class="min-w-0 flex-1"><h3 class="font-display text-xl font-bold">${n}</h3><p class="text-pine/70 mt-1">${d}</p></div><div class="flex items-start gap-3 shrink-0 max-w-full"><span class="font-display text-xl font-bold text-coral whitespace-nowrap">${fmt(p)}</span><button type="button" data-add="${idx}" aria-label="Ajouter ${n} à la commande" class="w-9 h-9 rounded-full bg-pine text-bone text-xl leading-none hover:bg-coral transition">+</button></div></li>`).join('');
+}
+Object.keys(menu).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.dataset.k=k;b.setAttribute('role','tab');b.onclick=()=>show(k);tabs.appendChild(b)});
+show(current);
+
+// Galerie
+const gal=[['assets/salle.jpg',380,500],['1565299624946-b28f40a0ae38',380,380],['assets/salle-afrique.jpg',380,520],['1504674900247-0877df9c0e07',380,400],['assets/logo-mur.jpg',380,460],['assets/salle-comptoir.jpg',380,540],['1414235077428-338989a2e8c0',380,380],['assets/salle-banquette.jpg',380,480]];
+document.getElementById('galleryGrid').innerHTML=gal.map(([id,w,h])=>`<img loading="lazy" src="${id.startsWith('assets/')?id:U(id,w*2)}" alt="Ambiance et plats chez Maison Mboka" style="aspect-ratio:${w}/${h}" onerror="${FB}">`).join('');
+
+// menu mobile
+const burger=document.getElementById('burger'),mob=document.getElementById('mobile');
+burger.onclick=()=>{const o=mob.classList.toggle('hidden');burger.setAttribute('aria-expanded',!o)};
+mob.querySelectorAll('a').forEach(a=>a.onclick=()=>mob.classList.add('hidden'));
+
+// apparition + compteurs
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+ e.target.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count;let n=0;const s=setInterval(()=>{n+=Math.ceil(t/40);if(n>=t){n=t;clearInterval(s)}el.textContent=n},30)});io.unobserve(e.target)}),{threshold:.25});
+document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+
+// réservation (démo : à relier à votre backend ou à un service de formulaire)
+document.getElementById('resaForm').onsubmit=e=>{e.preventDefault();const f=e.target,m=document.getElementById('resaMsg');
+ if(!f.checkValidity()){m.textContent='Merci de remplir le nom, le téléphone, la date et l\'heure.';m.className='col-span-2 text-sm font-medium text-coral';return}
+ m.textContent='Demande envoyée. Nous vous confirmons la table par message très vite.';m.className='col-span-2 text-sm font-medium text-pine';f.reset()};
+
+// ---- Commande : panier + envoi WhatsApp
+const cart=new Map(); // nom -> {n,p,q}
+const cartList=document.getElementById('cartList'),cartEmpty=document.getElementById('cartEmpty'),cartTotalRow=document.getElementById('cartTotalRow'),cartTotal=document.getElementById('cartTotal');
+const toast=document.getElementById('toast');let tt;
+function say(t){toast.textContent=t;toast.classList.remove('opacity-0');clearTimeout(tt);tt=setTimeout(()=>toast.classList.add('opacity-0'),1800)}
+function renderCart(){
+ const items=[...cart.values()],count=items.reduce((a,x)=>a+x.q,0),total=items.reduce((a,x)=>a+x.q*x.p,0);
+ cartList.innerHTML=items.map(x=>`<li class="py-3 flex items-center justify-between gap-4"><div><p class="font-medium">${x.n}</p><p class="text-sm text-pine/60">${fmt(x.p)}</p></div><div class="flex items-center gap-2 shrink-0"><button type="button" data-dec="${x.n}" aria-label="Retirer un ${x.n}" class="w-8 h-8 rounded-full border border-pine/20 hover:bg-pine hover:text-bone transition">−</button><span class="w-6 text-center font-bold" aria-label="Quantité">${x.q}</span><button type="button" data-inc="${x.n}" aria-label="Ajouter un ${x.n}" class="w-8 h-8 rounded-full border border-pine/20 hover:bg-pine hover:text-bone transition">+</button></div></li>`).join('');
+ cartEmpty.classList.toggle('hidden',count>0);cartTotalRow.classList.toggle('hidden',count===0);cartTotal.textContent=fmt(total);
+ document.querySelectorAll('[data-cart-count]').forEach(b=>{b.textContent=count;b.classList.toggle('hidden',count===0);b.classList.toggle('inline-flex',count>0)});
+}
+function add(n,p){const x=cart.get(n)||{n,p,q:0};x.q++;cart.set(n,x);renderCart()}
+list.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const [n,,p]=menu[current].items[+b.dataset.add];add(n,p);say(n+' ajouté à votre commande')});
+cartList.addEventListener('click',e=>{const i=e.target.closest('[data-inc]'),d=e.target.closest('[data-dec]');
+ if(i){cart.get(i.dataset.inc).q++}
+ if(d){const x=cart.get(d.dataset.dec);if(--x.q<=0)cart.delete(d.dataset.dec)}
+ if(i||d)renderCart()});
+const orderForm=document.getElementById('orderForm'),addrWrap=document.getElementById('addrWrap');
+orderForm.addEventListener('change',e=>{if(e.target.name==='mode')addrWrap.classList.toggle('hidden',e.target.value!=='Livraison')});
+orderForm.onsubmit=e=>{e.preventDefault();const f=orderForm,m=document.getElementById('orderMsg'),v=n=>f.elements[n].value.trim();
+ const err=t=>{m.textContent=t;m.className='col-span-2 text-sm font-medium text-coral'};
+ if(!cart.size)return err('Votre panier est vide. Ajoutez au moins un plat depuis le menu.');
+ if(!v('nom')||!v('tel'))return err('Merci de renseigner votre nom et votre téléphone.');
+ const mode=f.elements.mode.value;
+ if(mode==='Livraison'&&!v('adresse'))return err('Merci d\'indiquer votre adresse de livraison.');
+ const items=[...cart.values()],total=items.reduce((a,x)=>a+x.q*x.p,0);
+ const lines=['Bonjour Maison Mboka, je souhaite commander :',...items.map(x=>`• ${x.q} × ${x.n} (${fmtMsg(x.q*x.p)})`),'',`Total : ${fmtMsg(total)}`,`Mode : ${mode}`];
+ if(mode==='Livraison')lines.push('Adresse : '+v('adresse'));
+ lines.push('Paiement : '+v('paiement'),'Nom : '+v('nom'),'Téléphone : '+v('tel'));
+ if(v('note'))lines.push('Précision : '+v('note'));
+ window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+ m.textContent='Votre commande est prête : envoyez le message dans WhatsApp pour la valider.';m.className='col-span-2 text-sm font-medium text-pine'};
+renderCart();
+
+
+// Carrousel de cinq textes de présentation : à remplacer par de vrais avis avec accord.
+(()=>{
+ const data=[
+  {quote:"Les parfums du saka-saka et du poisson fumé me rappellent les repas en famille. Une belle façon de retrouver le goût du pays.",author:"Une convive de Brazzaville",context:"Cuisine du terroir · Exemple de présentation"},
+  {quote:"Le poulet braisé, les épices et le jus de gingembre : un trio qui donne envie de revenir partager un autre repas.",author:"Un amateur de grillades",context:"Grillades · Exemple de présentation"},
+  {quote:"On aime les plats généreux et cette ambiance où l'on peut prendre le temps de discuter autour de la table.",author:"Une cliente de Brazzaville",context:"Moment en famille · Exemple de présentation"},
+  {quote:"Une carte qui met en avant les saveurs africaines. Le liboke et les accompagnements donnent envie de découvrir la suite.",author:"Un gourmand du quartier",context:"Découverte de la carte · Exemple de présentation"},
+  {quote:"Le plaisir de manger congolais, de partager et de faire découvrir nos recettes à ses proches.",author:"Un convive congolais",context:"Esprit Mboka · Exemple de présentation"}
+ ];
+ const quote=document.getElementById('reviewQuote'),author=document.getElementById('reviewAuthor'),context=document.getElementById('reviewContext'),dots=document.getElementById('reviewDots');
+ if(!quote)return;let active=0,timer;
+ function render(){const r=data[active];quote.textContent='« '+r.quote+' »';author.textContent=r.author;context.textContent=r.context;dots.innerHTML=data.map((_,i)=>`<button type="button" aria-label="Afficher le témoignage ${i+1}" aria-current="${i===active?'true':'false'}" class="w-2.5 h-2.5 rounded-full ${i===active?'bg-saffron':'bg-bone/35'}" data-review="${i}"></button>`).join('')}
+ function go(n){active=(n+data.length)%data.length;render()}
+ function play(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(active+1),6500)}
+ document.getElementById('reviewPrev').onclick=()=>{go(active-1);play()};document.getElementById('reviewNext').onclick=()=>{go(active+1);play()};dots.addEventListener('click',e=>{const b=e.target.closest('[data-review]');if(b){go(+b.dataset.review);play()}});
+ document.getElementById('reviewViewport').addEventListener('mouseenter',()=>clearInterval(timer));document.getElementById('reviewViewport').addEventListener('mouseleave',play);
+ render();play();
+})();
+// Les avis sont transmis à l'équipe via WhatsApp (aucune publication automatique ni stockage serveur).
+document.getElementById('reviewForm')?.addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;const v=n=>f.elements[n].value.trim();const message=['Bonjour Maison Mboka, je souhaite partager mon avis :',`Nom : ${v('nom')}`,`Note : ${v('note')}/5`,`Avis : ${v('avis')}`].join('\n');const url='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(message);window.open(url,'_blank','noopener');document.getElementById('reviewMsg').textContent='Votre message est prêt dans WhatsApp. Envoyez-le pour transmettre votre avis à l’équipe.';});
+
+// Thème clair/sombre mémorisé localement
+(()=>{const root=document.documentElement,btn=document.getElementById('themeToggle'),icon=document.getElementById('themeIcon');const saved=localStorage.getItem('mb-theme');if(saved)root.dataset.theme=saved;function paint(){const dark=root.dataset.theme==='dark';if(icon)icon.textContent=dark?'☀':'☾';if(btn)btn.setAttribute('aria-label',dark?'Activer le thème clair':'Activer le thème sombre')}paint();btn?.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('mb-theme',root.dataset.theme);paint()})})();
+// Consentement cookies : aucun traceur marketing n'est activé par défaut
+(()=>{const banner=document.getElementById('cookieBanner');if(!banner)return;const key='mb-cookie-consent';if(!localStorage.getItem(key))banner.classList.remove('hidden');function save(value){localStorage.setItem(key,JSON.stringify({choice:value,date:new Date().toISOString()}));banner.classList.add('hidden')}document.getElementById('cookieAccept')?.addEventListener('click',()=>save('accepted'));document.getElementById('cookieReject')?.addEventListener('click',()=>save('rejected'))})();
+// Apparition douce des blocs au défilement
+(()=>{const nodes=[...document.querySelectorAll('main section h2,main section article, #signature article,#galleryGrid img')];nodes.forEach(n=>n.classList.add('reveal'));if(!('IntersectionObserver'in window)){nodes.forEach(n=>n.classList.add('visible'));return}const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.12});nodes.forEach(n=>obs.observe(n))})();
+
+</script>
+</body>
+</html>
